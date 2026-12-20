@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>com.betly.vendor</groupId>
+  <artifactId>ynh-api</artifactId>
+  <versioning>
+    <latest>20251224</latest>
+    <release>20251224</release>
+    <versions>
+      <version>20251224</version>
+    </versions>
+    <lastUpdated>20261220075425</lastUpdated>
+  </versioning>
+</metadata>
