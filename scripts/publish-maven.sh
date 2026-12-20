@@ -2,7 +2,7 @@
 set -euo pipefail
 
 GROUP_ID="com.betly.vendor"
-GROUP_PATH="${GROUP_ID//./\/}"
+GROUP_PATH="${GROUP_ID//.//}"
 
 NPU_VERSION="3.2-20260528"
 STANDARD_VERSION="8.6-20251124"
@@ -199,7 +199,12 @@ if git show-ref --verify --quiet refs/heads/maven || git ls-remote --exit-code -
   git fetch origin maven:maven >/dev/null 2>&1 || true
   git worktree add "$MAVEN_WT" maven
 else
-  git worktree add --orphan -b maven "$MAVEN_WT"
+  git worktree add --detach "$MAVEN_WT"
+  (
+    cd "$MAVEN_WT"
+    git checkout --orphan maven
+    git rm -rf . >/dev/null 2>&1 || true
+  )
 fi
 
 rsync -a --exclude='.git' "$MAVEN_STAGE/" "$MAVEN_WT/"
